@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# usage: ./solution <input-data> <part=(1 | 2)>
+
+case "$2" in
+	1) reverse=-r ;;
+	2) reverse= ;;
+esac
+
+sort "$1" \
+	| uniq -c \
+	| sort -n $reverse \
+	| head -n3 \
+	| tr --squeeze ' ' \
+	| cut -d' ' -f 3 \
+	| dc -f - -e '* * p'
