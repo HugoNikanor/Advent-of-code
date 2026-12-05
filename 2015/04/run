@@ -1,0 +1,13 @@
+#!/bin/sh
+
+make -j
+
+for type in checks mask; do
+	for len in 5 6; do
+		echo ${type} ${len} 
+		time ./solution-${type}-${len} abcdef pqrstuv ckczppom
+		echo
+		echo
+	done
+done
+
